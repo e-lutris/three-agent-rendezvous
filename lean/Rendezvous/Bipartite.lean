@@ -28,7 +28,7 @@ def Correlation (p : X → X → A → A → ℝ) : Prop :=
 
 /-! ### Moments -/
 
-theorem conjTranspose_kron {n m : Type*} (P : Matrix n n ℂ) (R : Matrix m m ℂ) :
+theorem conjTranspose_kron {n m k l : Type*} (P : Matrix n k ℂ) (R : Matrix m l ℂ) :
     (P ⊗ₖ R)ᴴ = Pᴴ ⊗ₖ Rᴴ := by
   ext i j
   simp [Matrix.conjTranspose_apply, Matrix.kroneckerMap_apply]
