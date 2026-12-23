@@ -83,7 +83,7 @@ structure IsNoSignalling (N : X → Finset A) (R : Rule) (P : Behaviour r X A) :
         ∑ a : Fin r → A with ∀ i ∈ S, a i = b i, P y a
 
 /-- The tensor product of one matrix for each agent. -/
-def tensor {d : Fin r → ℕ} (B : ∀ i, Matrix (Fin (d i)) (Fin (d i)) ℂ) :
+noncomputable def tensor {d : Fin r → ℕ} (B : ∀ i, Matrix (Fin (d i)) (Fin (d i)) ℂ) :
     Matrix (∀ i, Fin (d i)) (∀ i, Fin (d i)) ℂ :=
   fun p q => ∏ i, B i (p i) (q i)
 
@@ -104,7 +104,7 @@ structure QuantumStrategy (r : ℕ) (N : X → Finset A) where
   meas_legal : ∀ i x a, a ∉ N x → M i x a = 0
 
 /-- The Born rule. -/
-def QuantumStrategy.born {N : X → Finset A} (Q : QuantumStrategy r N)
+noncomputable def QuantumStrategy.born {N : X → Finset A} (Q : QuantumStrategy r N)
     (x : Fin r → X) (a : Fin r → A) : ℂ :=
   (Q.ρ * tensor fun i => Q.M i (x i) (a i)).trace
 
