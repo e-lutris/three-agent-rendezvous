@@ -145,7 +145,7 @@ def zigzag (n j : ℕ) : ℕ := if j < (n + 1) / 2 then 2 * j else 2 * (j - (n +
 /-- The vertex that closes the cycle to which the `j`-th edge belongs. -/
 def hub (n j : ℕ) : ℕ := if n % 2 = 0 ∧ n / 2 ≤ j then 1 else 0
 
-theorem eq_zigzag {n j v : ℕ} (hv : v < n) (hj : j < n) :
+theorem eq_zigzag {n j v : ℕ} (hv : v < n) (_hj : j < n) :
     v = zigzag n j ↔ v % 2 = 0 ∧ j = v / 2 ∨ v % 2 = 1 ∧ j = (n + 1) / 2 + v / 2 := by
   unfold zigzag; split_ifs <;> omega
 
