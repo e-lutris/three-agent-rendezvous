@@ -4,9 +4,9 @@
   title: [Three Agents Can Gain from Entanglement \ in Single-Step Rendezvous on a Graph],
   title-meta: "Three Agents Can Gain from Entanglement in Single-Step Rendezvous on a Graph",
   author: "木次大樹 (Masaki Kitsugi)",
-  date-line: [December 23, 2026 · Second draft · Preprint],
+  date-line: [December 23, 2026 · Third draft · Preprint],
   abstract: [
-    Several agents are placed on the vertices of a graph. Each makes one move along an edge without communicating, and they succeed if all end at the same vertex. Shared entanglement is known to help two agents on many graphs. Viola and Mironowicz found no graph on which it helps three and left the question open. We give one with seven vertices. It applies to the rule in which the three starting vertices are pairwise distinct and uniformly random, which is our reading of their restricted variant. The best classical winning probability is $1\/30$. An explicit strategy with small integer vectors wins with probability $317\/9450$, and optimizing the state and one angle gives $(19+4 sqrt(2))\/735 approx 0.033547$, a relative gain of $0.64%$. Both bounds are proved by hand. Only two of the agents share entanglement. The Heawood graph, which has no loops, has the same relative gain. We also record two simple conditions under which no gain is possible, even with arbitrary no-signalling resources. They cover all cycles without loops for three or more agents and all trees without loops for two or more. When agents may start at the same vertex, the question for three agents remains open. All numbered results are formally proved in Lean 4.
+    Several agents are placed on the vertices of a graph. Each makes one move along an edge without communicating, and they succeed if all end at the same vertex. Shared entanglement is known to help two agents on many graphs. Viola and Mironowicz found no graph on which it helps three and left the question open. We give one with seven vertices. It applies to the rule in which the three starting vertices are pairwise distinct and uniformly random, which is our reading of their restricted variant. The best classical winning probability is $1\/30$. An explicit strategy with small integer vectors wins with probability $317\/9450$, and optimizing the state and one angle gives $(19+4 sqrt(2))\/735 approx 0.033547$, a relative gain of $0.64%$. Only two of the agents share entanglement, and we prove that for these starts $0.64%$ is the largest gain on this map as long as one agent is classical. If the starting triples have a suitable non-uniform distribution, the gain on the same map grows to $1\/21$, about $4.8%$: the best classical winning probability is $2\/9$, and a quantum strategy of the same form reaches $44\/189$, which is again optimal with one classical agent. The Heawood graph, which has no loops, has the same relative gain. We also record two simple conditions under which no gain is possible, even with arbitrary no-signalling resources. They cover all cycles without loops for three or more agents and all trees without loops for two or more. When agents may start at the same vertex, the question for three agents remains open. All numbered results are formally proved in Lean 4.
   ],
 )
 
@@ -16,11 +16,11 @@ In the single-step rendezvous task, $r$ agents are placed at random on a known g
 
 For three agents the picture was different. Viola and Mironowicz #C("vm") examined a list of graphs and reported no advantage in any of them, with two cases left inconclusive under the restricted starting rule. They wrote that they had no reason to exclude an advantage on larger graphs, and named the three-agent case as a direction for further work. We found no later paper that settles it.
 
-*Result.* We exhibit a graph $M_7$ on seven vertices for which three agents do gain, under the rule that their starting vertices are pairwise distinct (Theorem 1). The proof is short. The classical optimum follows from counting permanents of $3 times 3$ matrices with entries 0 and 1, and the quantum value from the norms of a few vectors in $RR^3 times.circle RR^3$. The gain is small, about $0.64%$ of the winning probability.
+*Result.* We exhibit a graph $M_7$ on seven vertices for which three agents do gain, under the rule that their starting vertices are pairwise distinct (Theorem 1). The proof is short. The classical optimum follows from counting permanents of $3 times 3$ matrices with entries 0 and 1, and the quantum value from the norms of a few vectors in $RR^3 times.circle RR^3$. The gain is small, about $0.64%$ of the winning probability. Theorem 2 shows that for uniformly random distinct starts it cannot be larger on $M_7$ as long as one agent holds no quantum system. Theorem 3 shows that the uniform distribution of the starting triples is not the best one for a gain: with another distribution on $M_7$ the gain is $1\/21$, about $4.8%$.
 
-*What the example does and does not show.* Two of the agents share an entangled state of two three-level systems. The third moves deterministically and needs no shared resource, so the nonlocality involved is that of two parties. What had to be shown is that no classical team, including one with a different third agent, reaches the same score. The example does not use entanglement among all three agents, and we do not know whether such entanglement does better on $M_7$.
+*What the example does and does not show.* Two of the agents share an entangled state of two three-level systems. The third moves deterministically and needs no shared resource, so the nonlocality involved is that of two parties. What had to be shown is that no classical team, including one with a different third agent, reaches the same score. The example does not use entanglement among all three agents, and we do not know whether such entanglement does better on $M_7$. By Theorem 2, any improvement would need a quantum system for every agent.
 
-*The meaning of "distinct".* For three agents, the variant of #C("vm") in which the agents "can't start in the same positions" is not given a formula. We read it as: the starting triple is uniform over ordered triples of three different vertices. Our positive result is for this rule only.
+*The meaning of "distinct".* For three agents, the variant of #C("vm") in which the agents "can't start in the same positions" is not given a formula. We read it as: the starting triple is uniform over ordered triples of three different vertices. Theorem 1 is for this rule only. Theorem 3 uses another distribution on triples of three different vertices.
 
 *Conditions for no gain.* In @sec-no we state two propositions that help explain why examples are hard to find. Their ingredients are known. The first combines symmetrization with the gluing of consistent marginals along a tree decomposition #C("vorobev", "wj", "barbosa"). It refines the known fact that correlations shared symmetrically by as many parties as there are questions admit a local model #C("tds", "mag"); compare the remark on many provers in #C("kempe"). We have not found either proposition stated for rendezvous.
 
@@ -193,39 +193,78 @@ A tree without loops satisfies the condition, since the bipartite graph then con
 
 For $M_7$ the intersection graph is complete on seven vertices and has treewidth six, and the bipartite graph is the Heawood graph. Neither condition applies for $r <= 6$.
 
-= Numerical upper bound with a classical third agent <sec-num>
+= One classical agent <sec-one>
 
-This section reports floating-point computations and proves nothing. Suppose agents 1 and 2 share any quantum state and agent 3 shares only classical randomness with them. By convexity agent 3 can be taken to be deterministic. The $3^7 = 2187$ moves of agent 3 form $18$ orbits under the $168$ symmetries of the Fano plane. For each orbit the score is a two-player Bell expression, and we computed the upper bound of the hierarchy of Navascués, Pironio and Acín #C("npa") at level $1 + A B$ with a semidefinite programming solver.
+We say that a strategy has a _classical agent_ if it is a mixture of quantum strategies in each of which some agent holds no quantum system. The other two agents may share any state of finite dimension and use any measurements, and all agents may share classical randomness. The strategies of Theorem 1 are of this kind, and so are all classical strategies.
 
-#figure(
-  table(columns: 4, align: (left, center, center, center),
-    rl(), [Agent 3 moves from $0, dots, 6$ to], [Orbit size], [Classical], [Upper bound], rt(),
-    [0, 0, 1, 5, 4, 2, 4 #h(0.4em) (strategy of @tab-strat)], [84], [7], [7.0448],
-    [0, 0, 1, 4, 3, 3, 1], [84], [7], [7.0000],
-    [0, 2, 1, 5, 6, 3, 4], [24], [7], [7.0000],
-    [0, 0, 1, 4, 3, 5, 2], [168], [6], [6.4142],
-    [0, 0, 1, 4, 4, 3, 2], [168], [6], [6.2857],
-    [0, 0, 1, 0, 4, 2, 1], [84], [6], [6.1360],
-    [the other 12 orbits], [1575], [6], [6.0000],
-    rl()),
-  caption: [Numerical upper bounds on the score for a fixed deterministic agent 3, rounded to four decimals.],
-) <tab-ub>
+#thm("Theorem 2")[For three agents on $M_7$ under the distinct rule, the largest score of a strategy with a classical agent is $(38 + 8 sqrt(2))\/7$. So the strategy of Theorem 1(c) is optimal among them.]
 
-The largest bound agrees with $(38+8 sqrt(2))\/7 = 7.044815...$ to the accuracy of the solver. This indicates that Theorem 1(c) is optimal when only two agents are entangled. For 15 of the 18 orbits the solver stopped at its reduced accuracy level. The table lists the objective values it returned. They carry errors of order $10^(-5)$ in either direction, and we did not turn them into exact certificates.
+#prf("Proof")[
+_Reduction._ The score is linear in $P$ and does not change when the agents are permuted. So we may assume that agent 3 holds no quantum system. Its random move is then independent of the other two, and we may fix a function $g$ with $g(z) in N(z)$. By Naimark's theorem we may assume that the measurements of agents 1 and 2 are projective. Let $A_x^a$ and $B_x^a$ be the projections of agent 1 and agent 2 for the move from $x$ to $a$. When agent 3 starts at $z$, a win requires the other two agents to start at the other two starts $x, y$ of $a = g(z)$. So
+$ S = sum_z D_z, quad D_z = P(a, a | x, y) + P(a, a | y, x), $ <edges>
+where $P(a, b | x, y) = angle.l A_x^a B_y^b angle.r$. We regard the pairs ${x, y}$ as seven edges on the vertices $0, dots, 6$. The edge of $z$ has the label $g(z)$, the common destination of $x$ and $y$.
+
+_Marginals._ Since $P(a, a | x, y)$ is at most $angle.l A_x^a angle.r$ and at most $angle.l B_y^a angle.r$, it is at most $theta angle.l A_x^a angle.r + (1 - theta) angle.l B_y^a angle.r$ for $0 <= theta <= 1$. Choose for every edge a share $theta$ for one end and $1 - theta$ for the other, and let $ell_x (a)$ be the sum of the shares that the edges with label $a$ give to $x$. Then
+$ S <= sum_x sum_a ell_x (a) (angle.l A_x^a angle.r + angle.l B_x^a angle.r) <= 2 sum_x max_a ell_x (a). $ <load>
+For example, edges with different labels at a common start contribute at most $2$ together. There are $3^7 = 2187$ functions $g$. For $2103$ of them, shares that are multiples of $1\/6$ give $S <= 7$ in @load. This is a finite check with a list of shares, which the repository contains.
+
+_The critical case._ The remaining $84$ functions are the images of the third column of @tab-strat under the $168$ symmetries of the Fano plane. For this function the edges are ${2, 5}$ with label $5$, ${3, 4}$ and ${3, 6}$ with label $4$, ${0, 3}$ and ${1, 3}$ with label $0$, ${0, 6}$ with label $1$ and ${1, 6}$ with label $2$. The first contributes at most $2$. Put
+$ E = A_3^4, quad F = A_6^1, quad G = A_6^2, quad X = A_0^1, quad Y = A_1^2, $
+and write $E', F', G', X', Y'$ for the same projections of agent 2. Then $F G = F' G' = 0$. We use $A_4^4 <= 1$, $A_6^4 <= 1 - F - G$, $A_3^0 <= 1 - E$, $A_0^0 <= 1 - X$ and $A_1^0 <= 1 - Y$, and the same for agent 2. The other six edges contribute at most $angle.l K_1 angle.r$, where
+$ K_t = E + E' &+ (1 - F - G) E' + E (1 - F' - G') \
+  &+ t (X F' + F X' + (1 - X)(1 - E') + (1 - E)(1 - X')) \
+  &+ t (Y G' + G Y' + (1 - Y)(1 - E') + (1 - E)(1 - Y')). $ <kt>
+By the lemma below, $S <= 2 + (24 + 8 sqrt(2))\/7 = (38 + 8 sqrt(2))\/7$.
+]
+
+#thm("Lemma")[Let $E, F, G, X, Y$ and $E', F', G', X', Y'$ be projections such that every unprimed one commutes with every primed one and $F G = F' G' = 0$. Then $K_1 <= (24 + 8 sqrt(2))\/7$ and $K_2 <= 60\/7$.]
+
+#prf("Proof")[
+In both cases the difference of the two sides equals $sum_(j=1)^21 d_j V_j^2$ with positive numbers $d_j$ and self-adjoint operators $V_j$. Each $V_j$ is a real linear combination of the $28$ products
+$1$; $E, F, G, X, Y$; $E', F', G', X', Y'$; $E E'$; $E W'$ and $W E'$ for $W in {F, G, X, Y}$; $R T'$ and $T R'$ for $R in {F, G}$ and $T in {X, Y}$.
+All coefficients lie in $QQ(sqrt(2))$ for $K_1$ and in $QQ$ for $K_2$. They are too long to print. The repository lists them, and checking the identity needs only the relations of the projections and exact arithmetic. We found the squares by semidefinite programming, in the manner of the hierarchy of Navascués, Pironio and Acín #C("npa"). The strategies of Theorem 1(c) and Theorem 3(b) attain the bounds, so every $V_j$ vanishes on their states. We imposed this condition exactly and then rounded the remaining freedom.
+]
+
+*A second proof of Theorem 1(a).* A deterministic strategy has an integer score and a classical agent. So Theorem 2 implies that its score is at most $7$.
+
+= Biased starts <sec-bias>
+
+So far all $210$ starting triples were equally likely. On $M_7$ the gain can be larger when they are not. Consider the following distribution. A vertex $a$ is chosen, $a = 4$ with probability $1\/9$ and each of $a = 0, 1, 2, 5$ with probability $2\/9$. The agents are placed at the three neighbours of $a$, in uniformly random order. They know the distribution but not $a$. By Fact (F) they win exactly when all of them reach $a$.
+
+#thm("Theorem 3")[For three agents on $M_7$ with this distribution of the starting triples:
++ The best classical winning probability is $2\/9$.
++ The strategy of @tab-strat with $alpha^2 = 4\/7$ and $c^2 = 6\/7$ in @psi and @vw wins with probability $44\/189 = 0.23280...$
++ No strategy with a classical agent wins with a higher probability than $44\/189$.]
+
+The ratio of the two values is $22\/21 = 1.0476...$
+
+#prf("Proof")[
+Give the destination $4$ the weight $w = 1$, the destinations $0, 1, 2, 5$ the weight $w = 2$, and $3, 6$ the weight $w = 0$. The winning probability is $S_w\/54$, where $S_w$ is the sum in @score with the term of $a$ multiplied by $w(a)$, because each of the six orders of the neighbours of $a$ has probability $w(a)\/54$.
+
+_(b)_ With the contributions in @tab-score,
+$ S_w = 2 dot 2 + 2 alpha^2 + 2 (2 alpha^2 + 4 beta^2 c^2 + (alpha c + sqrt(2) beta s)^2). $
+For $alpha^2 = 4\/7$, $beta^2 = 3\/7$, $c^2 = 6\/7$ and $s^2 = 1\/7$ we have $(alpha c + sqrt(2) beta s)^2 = 54\/49$. This gives $S_w = 4 + 8\/7 + 52\/7 = 88\/7$.
+
+_(c)_ We argue as for Theorem 2, with every edge multiplied by the weight of its label. For $2159$ of the $2187$ functions $g$ the marginals give $S_w <= 12$. For the other $28$, the edges of positive weight are of two kinds. Up to six of them are arranged and labelled like the six edges in @kt. Those in the first line of @kt have weight $1$ and those in the other two lines have weight $2$, so together they contribute at most $angle.l K_2 angle.r <= 60\/7$. At most two edges remain. If there are two, they share a start and have different labels, so in any case they contribute at most $2 dot 2$. The sum is $4 + 60\/7 = 88\/7$.
+
+_(a)_ For a deterministic strategy $S_w$ is an integer, and by (c) it is at most $88\/7 < 13$. So $S_w <= 12$. The value $12$ is attained when agents 1 and 2 move from $0, dots, 6$ to $0, 0, 5, 0, 3, 5, 1$ and agent 3 moves as in @tab-strat.
+]
+
+With uniformly random starts the strategy of Theorem 3(b) scores only $48\/7 < 7$. The two gains need different states and angles. We found the distribution by a numerical search and do not claim that it is the best one.
 
 = Limitations and open questions
 
 - *The rule.* The gain is proved for pairwise distinct starts. Under the free rule we have neither an example nor a proof that none exists. On $M_7$ itself the classical optimum under the free rule is $43$ of $343$. (By Hölder's inequality identical strategies are optimal there #C("vm"), and enumeration over them gives $43$.) The strategy of @tab-strat scores about $18.5$ under that rule.
-- *Size of the gain.* It is $0.64%$. We do not know the quantum value of $M_7$ when all three agents may be entangled, nor whether other maps have a much larger gain.
+- *Size of the gain.* For uniformly random starts it is $0.64%$, and by Theorem 2 this is the limit on $M_7$ with one classical agent. We do not know the quantum value of $M_7$ when all three agents may be entangled, nor whether other maps have a much larger gain. The gain of $4.8%$ in Theorem 3 needs a distribution of the starts that is not uniform.
 - *Type of nonlocality.* The advantage uses entanglement of two agents only. An example that needs entanglement among all three would be of separate interest. Lorian and Avron #C("lorian") generalize the magic square game to three or more players who must all agree. They find that a natural generalization of the quantum strategy does worse than the best classical one, and suggest a general limitation. Our example shows that a small advantage is possible in a consensus task. Three-party Bell inequalities built from equality of all outcomes also have known quantum violations #C("faleiro").
 - *Smallest map.* We do not know whether seven vertices are necessary.
 - *Priority.* We searched the literature by topic and read the papers closest to this one. We found neither the example nor the propositions in this setting. This is not a proof of novelty, and the propositions rest on known methods.
 
 = Verification and use of AI <sec-ver>
 
-The repository contains programs that check the results independently of the proofs above. The program `quantum.py` rebuilds the strategy of Theorem 1(b) from integer vectors, checks that all measurements are projective and all $49$ joint distributions of agents 1 and 2 are normalized, and sums the score over the $210$ starting triples in rational arithmetic. It also verifies formula @family as a polynomial identity and the maximum in $QQ(sqrt(2))$. The programs `classical.c` and `classical.py` find the classical optimum exhaustively, the first over all $3^14$ pairs of deterministic moves of two agents with the best reply of the third, the second after reduction by symmetry. The numbers in @tab-ub come from `upper_bound.py`. 
+The repository contains programs that check the results. The programs for Theorem 1 do not depend on the proof above. The program `quantum.py` rebuilds the strategy of Theorem 1(b) from integer vectors, checks that all measurements are projective and all $49$ joint distributions of agents 1 and 2 are normalized, and sums the score over the $210$ starting triples in rational arithmetic. It also verifies formula @family as a polynomial identity and the maximum in $QQ(sqrt(2))$. The programs `classical.c` and `classical.py` find the classical optimum exhaustively, the first over all $3^14$ pairs of deterministic moves of two agents with the best reply of the third, the second after reduction by symmetry. The program `limit.py` reads the certificates of @sec-one and @sec-bias, which are also those of the Lean proof, and checks them with its own code in exact arithmetic: the shares for all $2187$ functions, the critical configurations and the two sums of squares. It also checks Theorem 3(b) and the classical value in Theorem 3(a). 
 
-*Formal verification.* Theorem 1, Propositions 1 and 2 and Corollaries 1 and 2 are formally proved in Lean 4 with the library mathlib, both in version 4.19.0. @tab-lean lists the declarations. The definitions follow @sec-set: a classical strategy is a mixture of legal deterministic strategies, a quantum strategy consists of a density matrix on a tensor product of finite-dimensional spaces and a general measurement for every agent and start, and treewidth is defined by tree decompositions. Lean also proves that classical strategies are quantum, that quantum strategies are no-signalling, that no choice of the state and the angle gives @family a value above $(38+8 sqrt(2))\/7$, and that trees without loops give no gain to two or more agents. The proofs use only the axioms propext, Classical.choice and Quot.sound.
+*Formal verification.* Theorems 1, 2 and 3, the lemma, Propositions 1 and 2 and Corollaries 1 and 2 are formally proved in Lean 4 with the library mathlib, both in version 4.19.0. @tab-lean lists the declarations. The definitions follow @sec-set, @sec-no, @sec-one and @sec-bias: a classical strategy is a mixture of legal deterministic strategies, a quantum strategy consists of a density matrix on a tensor product of finite-dimensional spaces and a general measurement for every agent and start, a classical agent has a space of dimension one, and treewidth is defined by tree decompositions. Lean also proves that classical strategies are quantum, that quantum strategies are no-signalling, that no choice of the state and the angle gives @family a value above $(38+8 sqrt(2))\/7$, and that trees without loops give no gain to two or more agents. The proofs use only the axioms propext, Classical.choice and Quot.sound.
 
 #figure(
   table(columns: 2, align: (left, left),
@@ -233,6 +272,9 @@ The repository contains programs that check the results independently of the pro
     [Theorem 1(a)], [`theorem1a`, `theorem1a_prob`],
     [Theorem 1(b), (c)], [`theorem1b`, `theorem1c`],
     [Maximum of @family], [`exists_optimal`, `family_le`],
+    [Theorem 2], [`theorem2`, `theorem2_prob`],
+    [Lemma], [`Sos.core_uniform`, `Sos.core_biased` (in Core.lean)],
+    [Theorem 3(a), (b), (c)], [`theorem3a`, `theorem3b`, `theorem3b_explicit`, `theorem3c`],
     [Corollary 1], [`corollary1_classical`, `corollary1_quantum`],
     [Proposition 1], [`proposition1`],
     [Corollary 2], [`corollary2_cycle`, `corollary2_path`],
@@ -242,7 +284,7 @@ The repository contains programs that check the results independently of the pro
   caption: [Results and their formal counterparts.],
 ) <tab-lean>
 
-Lean confirms the theorems and not every line of the proofs printed above. For Theorem 1(a) it uses the sum of permanents @per but replaces the four cases by a finite search, evaluated by the Lean kernel. @sec-num, the remarks that are not listed here, such as the noise threshold, the state-discrimination form and the values under the free rule, and the comparison with the literature are outside the scope of the formal proof. That the formal definitions express those of this paper has to be checked by reading them.
+Lean confirms the theorems and not every line of the proofs printed above. For Theorem 1(a) it uses the sum of permanents @per but replaces the four cases by a finite search, evaluated by the Lean kernel. For Theorems 2 and 3 the kernel checks the shares, the critical configurations and the sums of squares, and Naimark's theorem is proved as well. The lemma is stated there for expectation values, and is applied to projections on a tensor product. Commuting projections of any other kind are not covered by the formal proof. The remarks that are not listed here, such as the noise threshold, the state-discrimination form and the values under the free rule, and the comparison with the literature are outside the scope of the formal proof. That the formal definitions express those of this paper has to be checked by reading them.
 
 
 
