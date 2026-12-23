@@ -19,4 +19,4 @@ It takes a few seconds and needs no other packages.
 
 `upper_bound.py` is not part of `reproduce.sh`. It needs numpy, scipy and cvxpy, takes about ten minutes and uses several gigabytes of memory. [upper_bound.log](upper_bound.log) is its output on the machine used for the paper. Last digits may differ elsewhere.
 
-The programs do not check Propositions 1 and 2, the classical part of Corollary 1 (which follows from Theorem 1(a) by a short argument), or the comparison with the literature.
+The programs do not check Propositions 1 and 2, the classical part of Corollary 1 (which follows from Theorem 1(a) by a short argument), or the comparison with the literature. Propositions 1 and 2 and both corollaries are proved in [Lean](../lean/README.md).

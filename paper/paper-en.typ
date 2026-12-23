@@ -4,9 +4,9 @@
   title: [Three Agents Can Gain from Entanglement \ in Single-Step Rendezvous on a Graph],
   title-meta: "Three Agents Can Gain from Entanglement in Single-Step Rendezvous on a Graph",
   author: "木次大樹 (Masaki Kitsugi)",
-  date-line: [December 23, 2026 · First draft · Preprint],
+  date-line: [December 23, 2026 · Second draft · Preprint],
   abstract: [
-    Several agents are placed on the vertices of a graph. Each makes one move along an edge without communicating, and they succeed if all end at the same vertex. Shared entanglement is known to help two agents on many graphs. Viola and Mironowicz found no graph on which it helps three and left the question open. We give one with seven vertices. It applies to the rule in which the three starting vertices are pairwise distinct and uniformly random, which is our reading of their restricted variant. The best classical winning probability is $1\/30$. An explicit strategy with small integer vectors wins with probability $317\/9450$, and optimizing the state and one angle gives $(19+4 sqrt(2))\/735 approx 0.033547$, a relative gain of $0.64%$. Both bounds are proved by hand. Only two of the agents share entanglement. The Heawood graph, which has no loops, has the same relative gain. We also record two simple conditions under which no gain is possible, even with arbitrary no-signalling resources. They cover all cycles without loops for three or more agents and all trees without loops for two or more. When agents may start at the same vertex, the question for three agents remains open.
+    Several agents are placed on the vertices of a graph. Each makes one move along an edge without communicating, and they succeed if all end at the same vertex. Shared entanglement is known to help two agents on many graphs. Viola and Mironowicz found no graph on which it helps three and left the question open. We give one with seven vertices. It applies to the rule in which the three starting vertices are pairwise distinct and uniformly random, which is our reading of their restricted variant. The best classical winning probability is $1\/30$. An explicit strategy with small integer vectors wins with probability $317\/9450$, and optimizing the state and one angle gives $(19+4 sqrt(2))\/735 approx 0.033547$, a relative gain of $0.64%$. Both bounds are proved by hand. Only two of the agents share entanglement. The Heawood graph, which has no loops, has the same relative gain. We also record two simple conditions under which no gain is possible, even with arbitrary no-signalling resources. They cover all cycles without loops for three or more agents and all trees without loops for two or more. When agents may start at the same vertex, the question for three agents remains open. All numbered results are formally proved in Lean 4.
   ],
 )
 
@@ -223,9 +223,30 @@ The largest bound agrees with $(38+8 sqrt(2))\/7 = 7.044815...$ to the accuracy 
 
 = Verification and use of AI <sec-ver>
 
-The repository contains programs that check the results independently of the proofs above. The program `quantum.py` rebuilds the strategy of Theorem 1(b) from integer vectors, checks that all measurements are projective and all $49$ joint distributions of agents 1 and 2 are normalized, and sums the score over the $210$ starting triples in rational arithmetic. It also verifies formula @family as a polynomial identity and the maximum in $QQ(sqrt(2))$. The programs `classical.c` and `classical.py` find the classical optimum exhaustively, the first over all $3^14$ pairs of deterministic moves of two agents with the best reply of the third, the second after reduction by symmetry. The numbers in @tab-ub come from `upper_bound.py`. Propositions 1 and 2 have only the proofs given here. No result has been formalized in a proof assistant.
+The repository contains programs that check the results independently of the proofs above. The program `quantum.py` rebuilds the strategy of Theorem 1(b) from integer vectors, checks that all measurements are projective and all $49$ joint distributions of agents 1 and 2 are normalized, and sums the score over the $210$ starting triples in rational arithmetic. It also verifies formula @family as a polynomial identity and the maximum in $QQ(sqrt(2))$. The programs `classical.c` and `classical.py` find the classical optimum exhaustively, the first over all $3^14$ pairs of deterministic moves of two agents with the best reply of the third, the second after reduction by symmetry. The numbers in @tab-ub come from `upper_bound.py`. 
 
-Generative AI was used to search for the example, to develop the proofs, to write the verification programs, to survey the literature, and to write, translate and check the manuscript. Checks made with AI are not peer review.
+*Formal verification.* Theorem 1, Propositions 1 and 2 and Corollaries 1 and 2 are formally proved in Lean 4 with the library mathlib, both in version 4.19.0. @tab-lean lists the declarations. The definitions follow @sec-set: a classical strategy is a mixture of legal deterministic strategies, a quantum strategy consists of a density matrix on a tensor product of finite-dimensional spaces and a general measurement for every agent and start, and treewidth is defined by tree decompositions. Lean also proves that classical strategies are quantum, that quantum strategies are no-signalling, that no choice of the state and the angle gives @family a value above $(38+8 sqrt(2))\/7$, and that trees without loops give no gain to two or more agents. The proofs use only the axioms propext, Classical.choice and Quot.sound.
+
+#figure(
+  table(columns: 2, align: (left, left),
+    rl(), [Result], [Declaration in Statements.lean], rt(),
+    [Theorem 1(a)], [`theorem1a`, `theorem1a_prob`],
+    [Theorem 1(b), (c)], [`theorem1b`, `theorem1c`],
+    [Maximum of @family], [`exists_optimal`, `family_le`],
+    [Corollary 1], [`corollary1_classical`, `corollary1_quantum`],
+    [Proposition 1], [`proposition1`],
+    [Corollary 2], [`corollary2_cycle`, `corollary2_path`],
+    [Proposition 2], [`proposition2`],
+    [Trees without loops], [`no_gain_on_trees`],
+    rl()),
+  caption: [Results and their formal counterparts.],
+) <tab-lean>
+
+Lean confirms the theorems and not every line of the proofs printed above. For Theorem 1(a) it uses the sum of permanents @per but replaces the four cases by a finite search, evaluated by the Lean kernel. @sec-num, the remarks that are not listed here, such as the noise threshold, the state-discrimination form and the values under the free rule, and the comparison with the literature are outside the scope of the formal proof. That the formal definitions express those of this paper has to be checked by reading them.
+
+
+
+Generative AI was used to search for the example, to develop the proofs, to write the verification programs and the formal proofs, to survey the literature, and to write, translate and check the manuscript. Checks made with AI are not peer review.
 
 #heading(numbering: none)[References]
 #reference-list
