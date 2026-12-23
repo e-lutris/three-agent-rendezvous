@@ -2,13 +2,14 @@ import Rendezvous.Theorem1
 import Rendezvous.Heawood
 import Rendezvous.Corollaries
 import Rendezvous.ClassicalQuantum
+import Rendezvous.Biased
 
 /-!
 # The statements of the paper
 
 Every numbered result of the paper is stated here with the definitions of `Defs.lean`, `M7`
-(`Fano.lean`), `double` (`Heawood.lean`), `Fano.data` (`Theorem1.lean`) and `TwoEntangled`
-(below). The proofs are short because the work is in the
+(`Fano.lean`), `double` (`Heawood.lean`), `Fano.data` (`Theorem1.lean`), `biasedStarts`
+(`Biased.lean`) and `TwoEntangled` (below). The proofs are short because the work is in the
 other files.
 -/
 
@@ -170,6 +171,96 @@ theorem quantum_advantage : ∃ P : Behaviour 3 (Fin 7) (Fin 7), IsQuantum M7.N 
   have h6 : (7 : ℝ) / 5 < √2 := by
     rw [Real.lt_sqrt (by norm_num)]; norm_num
   rw [h4]; linarith
+
+/-! ## Theorem 2: one classical agent -/
+
+/-- A strategy whose agent 3 has a system of dimension 1 gives a behaviour with a classical
+agent. -/
+theorem isOneClassical_of_realizes {N : Fin 7 → Finset (Fin 7)} {Q : QuantumStrategy 3 N}
+    {P : Behaviour 3 (Fin 7) (Fin 7)} (h : Q.Realizes .distinct P) (hd : Q.dim 2 = 1) :
+    IsOneClassical N .distinct P :=
+  ⟨1, fun _ => 1, fun _ => Q, fun _ => zero_le_one, by simp, fun _ => ⟨2, hd⟩,
+    fun x hx a => by simp [h x hx a]⟩
+
+/-- **Theorem 2.** If some agent is classical, the largest score is `(38 + 8 √2) / 7`. The
+other two agents may share any state of finite dimension and use any measurements. -/
+theorem theorem2 : IsGreatest
+    {s : ℝ | ∃ P : Behaviour 3 (Fin 7) (Fin 7), IsOneClassical M7.N .distinct P ∧
+      s = score .distinct P} ((38 + 8 * √2) / 7) := by
+  constructor
+  · obtain ⟨Q, P, h1, h2, h3, -⟩ := theorem1c
+    exact ⟨P, isOneClassical_of_realizes h1 h2.2.2.2.1, h3.symm⟩
+  · rintro s ⟨P, hP, rfl⟩
+    exact Fano.score_le_of_oneClassical hP
+
+/-- Theorem 2 as a winning probability. -/
+theorem theorem2_prob {P : Behaviour 3 (Fin 7) (Fin 7)}
+    (hP : IsOneClassical M7.N .distinct P) : winProb .distinct P ≤ (19 + 4 * √2) / 735 := by
+  have h := Fano.score_le_of_oneClassical hP
+  unfold winProb
+  rw [card_starts, div_le_iff₀ (by norm_num)]
+  refine h.trans (le_of_eq ?_)
+  norm_num; ring
+
+/-! ## Theorem 3: biased starts -/
+
+theorem legal_of_realizes {N : Fin 7 → Finset (Fin 7)} {Q : QuantumStrategy 3 N}
+    {P : Behaviour 3 (Fin 7) (Fin 7)} (h : Q.Realizes .distinct P) :
+    ∀ x, Rule.distinct.Allows x → ∀ a, P x a ≠ 0 → ∀ i, a i ∈ N (x i) :=
+  (IsQuantum.isNoSignalling ⟨Q, h⟩).legal
+
+/-- **Theorem 3(a).** With the biased starts the best classical winning probability is
+`2 / 9`. -/
+theorem theorem3a : IsGreatest
+    {q : ℝ | ∃ P : Behaviour 3 (Fin 7) (Fin 7), IsClassical M7.N .distinct P ∧
+      q = winProbOf biasedStarts P} (2 / 9) := by
+  constructor
+  · have h := isClassical_det .distinct Fano.biasedBest_legal
+    refine ⟨_, h, ?_⟩
+    rw [Fano.winProbOf_biasedStarts h.isNoSignalling.legal, Fano.weightedScore_det,
+      Fano.biasedBest_count]
+    norm_num
+  · rintro q ⟨P, hP, rfl⟩
+    rw [Fano.winProbOf_biasedStarts hP.isNoSignalling.legal]
+    linarith [Fano.biasedScore_le_of_classical hP]
+
+/-- **Theorem 3(b).** With the biased starts a quantum strategy of the same form wins with
+probability `44 / 189`. -/
+theorem theorem3b : ∃ (Q : QuantumStrategy 3 M7.N) (P : Behaviour 3 (Fin 7) (Fin 7)),
+    Q.Realizes .distinct P ∧ TwoEntangled Q P ∧ winProbOf biasedStarts P = 44 / 189 := by
+  obtain ⟨p, r, c, s, hp, hc, h⟩ := Fano.exists_biased_optimal
+  let D := Fano.data p r c s hp hc
+  refine ⟨D.strategy, D.behaviour, D.realizes _, data_twoEntangled D, ?_⟩
+  rw [Fano.winProbOf_biasedStarts (legal_of_realizes (D.realizes _)), Fano.biasedScore_family, h]
+  norm_num
+
+/-- **Theorem 3(c).** With the biased starts `44 / 189` is the largest winning probability if
+some agent is classical. -/
+theorem theorem3c : IsGreatest
+    {q : ℝ | ∃ P : Behaviour 3 (Fin 7) (Fin 7), IsOneClassical M7.N .distinct P ∧
+      q = winProbOf biasedStarts P} (44 / 189) := by
+  constructor
+  · obtain ⟨Q, P, h1, h2, h3⟩ := theorem3b
+    exact ⟨P, isOneClassical_of_realizes h1 h2.2.2.2.1, h3.symm⟩
+  · rintro q ⟨P, hP, rfl⟩
+    have hl : ∀ x, Rule.distinct.Allows x → ∀ a, P x a ≠ 0 → ∀ i, a i ∈ M7.N (x i) := by
+      obtain ⟨n, w, Q, -, -, -, hQ⟩ := hP
+      intro x hx a ha i
+      by_contra hi
+      refine ha ?_
+      have h0 : (P x a : ℂ) = 0 := by
+        rw [hQ x hx a]
+        refine sum_eq_zero fun j _ => ?_
+        have : (tensor fun i => (Q j).M i (x i) (a i)) = 0 := by
+          ext p q
+          refine prod_eq_zero (mem_univ i) ?_
+          change (Q j).M i (x i) (a i) (p i) (q i) = 0
+          rw [(Q j).meas_legal i _ _ hi]; rfl
+        unfold QuantumStrategy.born
+        rw [this]; simp
+      exact_mod_cast h0
+    rw [Fano.winProbOf_biasedStarts hl]
+    linarith [Fano.biasedScore_le_of_oneClassical hP]
 
 /-! ## Corollary 1 -/
 
