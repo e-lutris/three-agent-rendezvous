@@ -6,9 +6,11 @@ import Mathlib.Combinatorics.SimpleGraph.Acyclic
 /-!
 # Definitions
 
-These are the definitions of Section 2 of the paper. Every theorem in
-`Statements.lean` is stated with them and with nothing else, so this is the file
-to compare with the text.
+These are the definitions of Sections 2 and 7 of the paper, so this is the file to
+compare with the text. The theorems in `Statements.lean` use them together with the map
+`M7` (`Fano.lean`), its double (`Heawood.lean`), the family `Fano.data`
+(`Theorem1.lean`), the predicate `TwoEntangled` (`Statements.lean`) and the cycle and
+path graphs of mathlib.
 
 A task is given by a function `N : X → Finset A`. An agent who starts at `x` may
 move to any element of `N x`. For a map in the sense of the paper, `X = A` is the

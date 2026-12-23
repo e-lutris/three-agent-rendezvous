@@ -7,7 +7,8 @@ import Rendezvous.ClassicalQuantum
 # The statements of the paper
 
 Every numbered result of the paper is stated here with the definitions of `Defs.lean`, `M7`
-(`Fano.lean`) and `double` (`Heawood.lean`). The proofs are short because the work is in the
+(`Fano.lean`), `double` (`Heawood.lean`), `Fano.data` (`Theorem1.lean`) and `TwoEntangled`
+(below). The proofs are short because the work is in the
 other files.
 -/
 
