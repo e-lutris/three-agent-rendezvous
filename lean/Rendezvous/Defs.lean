@@ -64,6 +64,10 @@ def score (R : Rule) (P : Behaviour r X A) : ℝ :=
 noncomputable def winProb (R : Rule) (P : Behaviour r X A) : ℝ :=
   score R P / #{x : Fin r → X | R.Allows x}
 
+/-- The winning probability when the starting tuple has the distribution `μ`. -/
+def winProbOf (μ : (Fin r → X) → ℝ) (P : Behaviour r X A) : ℝ :=
+  ∑ x, μ x * ∑ a : A, P x fun _ => a
+
 /-- A classical behaviour: a mixture of deterministic strategies `f`, in which agent `i`
 moves from `x` to `f i x`. Only legal strategies have positive weight. -/
 def IsClassical (N : X → Finset A) (R : Rule) (P : Behaviour r X A) : Prop :=
@@ -118,6 +122,14 @@ def QuantumStrategy.Realizes {N : X → Finset A} (Q : QuantumStrategy r N) (R :
 /-- A quantum behaviour. -/
 def IsQuantum (N : X → Finset A) (R : Rule) (P : Behaviour r X A) : Prop :=
   ∃ Q : QuantumStrategy r N, Q.Realizes R P
+
+/-- A behaviour in which one agent is classical. It is a mixture of quantum strategies, and in
+each of them some agent has a system of dimension 1, which carries no information. The state of
+the other agents and their measurements are arbitrary. -/
+def IsOneClassical (N : X → Finset A) (R : Rule) (P : Behaviour r X A) : Prop :=
+  ∃ (n : ℕ) (w : Fin n → ℝ) (Q : Fin n → QuantumStrategy r N),
+    (∀ j, 0 ≤ w j) ∧ ∑ j, w j = 1 ∧ (∀ j, ∃ i, (Q j).dim i = 1) ∧
+    ∀ x, R.Allows x → ∀ a, (P x a : ℂ) = ∑ j, (w j : ℂ) * (Q j).born x a
 
 /-- All entries of the state and of the measurement operators are real. -/
 def QuantumStrategy.IsReal {N : X → Finset A} (Q : QuantumStrategy r N) : Prop :=
