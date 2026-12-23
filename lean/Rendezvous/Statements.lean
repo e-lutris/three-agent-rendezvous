@@ -234,6 +234,23 @@ theorem theorem3b : ∃ (Q : QuantumStrategy 3 M7.N) (P : Behaviour 3 (Fin 7) (F
   rw [Fano.winProbOf_biasedStarts (legal_of_realizes (D.realizes _)), Fano.biasedScore_family, h]
   norm_num
 
+/-- The strategy of Theorem 3(b) is the one of Table 1 with `α² = 2 p² = 4 / 7`, `β = r`,
+`c² = 6 / 7` and all four numbers positive. -/
+theorem theorem3b_explicit : ∃ (p r c s : ℝ) (hp : 2 * p ^ 2 + r ^ 2 = 1)
+    (hc : c ^ 2 + s ^ 2 = 1), (0 < p ∧ 0 < r ∧ 0 < c ∧ 0 < s) ∧ 2 * p ^ 2 = 4 / 7 ∧
+      c ^ 2 = 6 / 7 ∧ winProbOf biasedStarts (Fano.data p r c s hp hc).behaviour = 44 / 189 := by
+  have h2 : (√2) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have h3 : (√3) ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have h7 : (√7) ^ 2 = 7 := Real.sq_sqrt (by norm_num)
+  obtain ⟨hp, hc, h⟩ := Fano.biased_optimal
+  refine ⟨√2 / √7, √3 / √7, √2 * √3 / √7, 1 / √7, hp, hc, ⟨by positivity, by positivity,
+    by positivity, by positivity⟩, ?_, ?_, ?_⟩
+  · rw [div_pow, h2, h7]; norm_num
+  · rw [div_pow, mul_pow, h2, h3, h7]; norm_num
+  · rw [Fano.winProbOf_biasedStarts (legal_of_realizes ((Fano.data _ _ _ _ hp hc).realizes _)),
+      Fano.biasedScore_family, h]
+    norm_num
+
 /-- **Theorem 3(c).** With the biased starts `44 / 189` is the largest winning probability if
 some agent is classical. -/
 theorem theorem3c : IsGreatest

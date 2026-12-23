@@ -82,19 +82,25 @@ theorem biasedScore_family (p r c s : ℝ) (hp : 2 * p ^ 2 + r ^ 2 = 1) (hc : c 
     · rw [mul_zero]
 
 /-- The parameters of the best strategy for the biased starts. -/
-theorem exists_biased_optimal : ∃ p r c s : ℝ, 2 * p ^ 2 + r ^ 2 = 1 ∧ c ^ 2 + s ^ 2 = 1 ∧
-    4 + 12 * p ^ 2 + 8 * r ^ 2 * c ^ 2 + 4 * (p * c + r * s) ^ 2 = 88 / 7 := by
+theorem biased_optimal : 2 * (√2 / √7) ^ 2 + (√3 / √7) ^ 2 = 1 ∧
+    (√2 * √3 / √7) ^ 2 + (1 / √7) ^ 2 = 1 ∧
+    4 + 12 * (√2 / √7) ^ 2 + 8 * (√3 / √7) ^ 2 * (√2 * √3 / √7) ^ 2 +
+      4 * (√2 / √7 * (√2 * √3 / √7) + √3 / √7 * (1 / √7)) ^ 2 = 88 / 7 := by
   have h2 : (√2) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
   have h3 : (√3) ^ 2 = 3 := Real.sq_sqrt (by norm_num)
   have h7 : (√7) ^ 2 = 7 := Real.sq_sqrt (by norm_num)
   have h0 : √7 ≠ 0 := (Real.sqrt_pos.2 (by norm_num)).ne'
-  refine ⟨√2 / √7, √3 / √7, √2 * √3 / √7, 1 / √7, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_⟩
   · rw [div_pow, div_pow, h2, h3, h7]; norm_num
   · rw [div_pow, div_pow, mul_pow, h2, h3, h7]; norm_num
   · have e : √2 / √7 * (√2 * √3 / √7) + √3 / √7 * (1 / √7) = 3 * √3 / 7 := by
       rw [div_mul_div_comm, div_mul_div_comm, ← sq, h7, ← mul_assoc, ← sq, h2]; ring
     rw [e]
     simp only [div_pow, mul_pow, h2, h3, h7]; norm_num
+
+theorem exists_biased_optimal : ∃ p r c s : ℝ, 2 * p ^ 2 + r ^ 2 = 1 ∧ c ^ 2 + s ^ 2 = 1 ∧
+    4 + 12 * p ^ 2 + 8 * r ^ 2 * c ^ 2 + 4 * (p * c + r * s) ^ 2 = 88 / 7 :=
+  ⟨_, _, _, _, biased_optimal⟩
 
 /-! ### Classical -/
 

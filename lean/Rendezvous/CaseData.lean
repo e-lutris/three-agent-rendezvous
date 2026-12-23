@@ -4,7 +4,7 @@
 Every entry has 22 bits, and 81 entries are packed into one number. An entry below `8 ^ 7`
 lists the seven numbers `s z` in base 8. Any other entry `8 ^ 7 + i` refers to entry `i` of the
 list of configurations, which are 21 digits in base 8. Nothing here has to be trusted: the
-kernel checks every certificate in `Limit.lean` and `Biased.lean`.
+kernel checks every certificate in `FastCheck.lean` and `CaseCheck.lean`.
 -/
 
 set_option maxRecDepth 100000

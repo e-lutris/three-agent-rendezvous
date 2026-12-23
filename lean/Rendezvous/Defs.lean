@@ -6,10 +6,10 @@ import Mathlib.Combinatorics.SimpleGraph.Acyclic
 /-!
 # Definitions
 
-These are the definitions of Sections 2 and 7 of the paper, so this is the file to
-compare with the text. The theorems in `Statements.lean` use them together with the map
+These are the definitions of Sections 2, 7, 8 (`IsOneClassical`) and 9 (`winProbOf`) of the
+paper, so this is the file to compare with the text. The theorems in `Statements.lean` use them together with the map
 `M7` (`Fano.lean`), its double (`Heawood.lean`), the family `Fano.data`
-(`Theorem1.lean`), the predicate `TwoEntangled` (`Statements.lean`) and the cycle and
+(`Theorem1.lean`), the biased starts (`Biased.lean`), the predicate `TwoEntangled` (`Statements.lean`) and the cycle and
 path graphs of mathlib.
 
 A task is given by a function `N : X → Finset A`. An agent who starts at `x` may

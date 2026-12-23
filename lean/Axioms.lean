@@ -23,3 +23,14 @@ open Rendezvous
 #print axioms IsQuantum.isNoSignalling
 #print axioms exists_optimal
 #print axioms Fano.score_family
+#print axioms theorem2
+#print axioms theorem2_prob
+#print axioms theorem3a
+#print axioms theorem3b
+#print axioms theorem3b_explicit
+#print axioms theorem3c
+#print axioms Fano.sum_biasedStarts
+#print axioms IsClassical.isOneClassical
+#print axioms Sos.core_uniform
+#print axioms Sos.core_biased
+#print axioms moments
