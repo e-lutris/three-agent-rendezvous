@@ -46,3 +46,7 @@ The paper is a preprint and has not been peer reviewed.
 - [SHA256SUMS](SHA256SUMS) covers the tracked files other than the manifest itself. Run `shasum -a 256 -c SHA256SUMS` from the repository root.
 - [paper/](paper/) contains the Typst sources of both editions.
 - Generative AI assisted with the search for the example, proof development, formalization, verification code, the literature survey, writing, translation and checks. AI-assisted checks do not constitute peer review.
+
+## License
+
+The paper in [paper/](paper/) is licensed under [CC BY 4.0](paper/LICENSE.md). The code, the Lean proofs and the guides are licensed under the [MIT License](LICENSE).

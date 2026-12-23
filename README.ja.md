@@ -46,3 +46,7 @@
 - [SHA256SUMS](SHA256SUMS) は，それ自身を除く公開ファイルのハッシュ値である。リポジトリのルートで `shasum -a 256 -c SHA256SUMS` を実行すると照合できる。
 - [paper/](paper/) に，日英両版の Typst の原稿がある。
 - 例の探索，証明の作成，検算プログラムと形式証明の作成，文献調査，原稿の執筆，翻訳，点検に生成 AI を利用した。AI による点検は査読ではない。
+
+## ライセンス
+
+[paper/](paper/) の論文は [CC BY 4.0](paper/LICENSE.md)，コード，Lean の証明，案内文は [MIT License](LICENSE) で提供する。
